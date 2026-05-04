@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Guessing Game</title>
+</head>
+
+<body>
+
+<h1>Number Guessing Game</h1>
+<p>Open the console or follow the prompts to play!</p>
+
+<script>
+
+function startGame() {
+
+    let randomNumber = Math.floor(Math.random() * 10) + 1;
+    let guess;
+    let attempts = 0;
+
+    while (guess !== randomNumber) {
+
+        guess = Number(prompt("Guess a number between 1 and 10"));
+
+        attempts++;
+
+        if (guess > randomNumber) {
+            alert("Too high! Try again.");
+        }
+        else if (guess < randomNumber) {
+            alert("Too low! Try again.");
+        }
+        else {
+            alert("Correct! You guessed the number in " + attempts + " attempts.");
+        }
+
+    }
+
+}
+
+startGame();
+
+</script>
+
+</body>
+</html>

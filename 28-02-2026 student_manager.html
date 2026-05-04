@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Manager</title>
+</head>
+
+<body>
+
+<h1>Student Manager</h1>
+<p>Open the console to see the results.</p>
+
+<script>
+
+// Array of student objects
+let students = [
+    {
+        name: "Rahul",
+        marks: [80, 75, 90]
+    },
+    {
+        name: "Anita",
+        marks: [85, 88, 92]
+    },
+    {
+        name: "Vikram",
+        marks: [70, 65, 78]
+    }
+];
+
+// Function to calculate average marks
+function calculateAverage(marks) {
+
+    let total = 0;
+
+    for (let i = 0; i < marks.length; i++) {
+        total += marks[i];
+    }
+
+    return total / marks.length;
+}
+
+// Find topper and class average
+let classTotal = 0;
+let topper = "";
+let highestAverage = 0;
+
+for (let i = 0; i < students.length; i++) {
+
+    let student = students[i];
+    let average = calculateAverage(student.marks);
+
+    console.log("Student:", student.name);
+    console.log("Marks:", student.marks);
+    console.log("Average:", average);
+    console.log("----------------------");
+
+    classTotal += average;
+
+    if (average > highestAverage) {
+        highestAverage = average;
+        topper = student.name;
+    }
+
+}
+
+// Calculate class average
+let classAverage = classTotal / students.length;
+
+console.log("Class Average:", classAverage);
+console.log("Topper:", topper);
+
+</script>
+
+</body>
+</html>
